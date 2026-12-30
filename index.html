@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy EHPLE 2025 (1 - 200)</title>
+    <style>
+        * { box-sizing: border-box; word-wrap: break-word; overflow-wrap: break-word; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; color: #1e293b; margin: 0; padding: 10px; }
+        .container { max-width: 850px; margin: 0 auto; background: #ffffff; padding: 18px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+        .header h2 { margin: 0; color: #0f172a; font-size: 1.2rem; }
+        .badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .badge { background-color: #2563eb; color: white; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.88rem; }
+        .jump-select { padding: 5px 8px; border-radius: 8px; border: 1px solid #cbd5e1; font-weight: bold; font-size: 0.88rem; }
+        .question-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 16px; line-height: 1.55; white-space: pre-wrap; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { text-align: left; padding: 12px 15px; font-size: 0.96rem; border: 2px solid #cbd5e1; border-radius: 8px; background-color: #f8fafc; cursor: pointer; transition: 0.2s; line-height: 1.45; white-space: normal; }
+        .option-btn:hover:not(:disabled) { border-color: #2563eb; background-color: #eff6ff; }
+        .option-btn.correct { background-color: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: bold; }
+        .option-btn.wrong { background-color: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+        .explanation-box { margin-top: 18px; padding: 15px; background-color: #f8fafc; border-left: 5px solid #2563eb; border-radius: 6px; display: none; }
+        .explanation-box h4 { margin: 0 0 10px 0; color: #1e40af; font-size: 1rem; }
+        .exp-item { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed #cbd5e1; font-size: 0.93rem; line-height: 1.5; white-space: normal; }
+        .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .am { display: block; margin-top: 4px; color: #334155; }
+        .controls { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+        .nav-btn { padding: 10px 20px; font-size: 0.95rem; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; background-color: #2563eb; color: white; }
+        .nav-btn:disabled { background-color: #94a3b8; cursor: not-allowed; }
+        .result-screen { text-align: center; display: none; padding: 25px 10px; }
+        .score-circle { font-size: 2.4rem; font-weight: bold; color: #16a34a; margin: 16px 0; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="quiz-screen">
+        <div class="header">
+            <h2>Pharmacy EHPLE 2025 (1–200)</h2>
+            <div class="badges">
+                <select id="jump-select" class="jump-select" onchange="jumpTo(this.value)"></select>
+                <span class="badge" id="progress-badge">1 / 200</span>
+                <span class="badge" style="background-color: #059669;" id="score-badge">ውጤት: 0</span>
+            </div>
+        </div>
+        <div class="question-text" id="question-text">Loading...</div>
+        <div class="options" id="options-container"></div>
+        <div class="explanation-box" id="explanation-box">
+            <h4>Detailed Analysis, Rationale & Function (ዝርዝር ማብራሪያ፣ ምክንያት እና ተግባር):</h4>
+            <div id="explanation-content"></div>
+        </div>
+        <div class="controls">
+            <button class="nav-btn" id="prev-btn" onclick="prevQuestion()" style="background-color: #64748b;">⬅ ቀዳሚ (Prev)</button>
+            <button class="nav-btn" id="next-btn" onclick="nextQuestion()">ቀጣይ (Next) ➡</button>
+        </div>
+    </div>
+    <div class="result-screen" id="result-screen">
+        <h2>Test Completed! / ፈተናውን ጨርሰዋል!</h2>
+        <p>Total Score / አጠቃላይ ውጤትዎ፦</p>
+        <div class="score-circle" id="final-score">0 / 200</div>
+        <p id="percentage-text" style="font-size: 1.15rem; font-weight: bold;"></p>
+        <button class="nav-btn" onclick="restartQuiz()" style="margin-top: 18px;">እንደገና ጀምር (Restart)</button>
+    </div>
+</div>
+<script>
+const questions = [
+{q:"1. A 30-year-old known HIV patient who is on ART came to a clinic with a complaint of severe headache, fever, and weight loss of two weeks duration. On physical examination, there is a sign of lymphadenopathy and nuchal rigidity. What is the most likely important history that should be taken during the pharmaceutical care process?",o:["A. Allergy","B. Adherence","C. Alcohol intake","D. Sexual behavior"],a:1,e:["✅ B (Adherence): Opportunistic CNS infection signs suggest ART failure from poor adherence. Function: Ensures viral suppression.<span class='am'>✅ ትክክለኛ መልስ (B): የማጅራት ገትር ምልክቶች የART መቋረጥን ያሳያሉ። ተግባር፡ ቫይረሱን ለመቆጣጠር ይረዳል።</span>","❌ A, C, D: Allergy causes acute rash; alcohol/sexual history are secondary to checking ART adherence.<span class='am'>❌ A, C, D ያልሆኑበት ምክንያት፡ አለርጂ ሽፍታ ያመጣል፤ ቀጥተኛው መንስኤ የመድኃኒት መቋረጥ ነው።</span>"]},
+{q:"2. A 28-day-old male patient was admitted to a neonatal intensive care unit with a diagnosis of bacterial meningitis. His current medications include; ceftriaxone and vancomycin calculated based on his age and weight. Culture was not done and treatment was started empirically. What is the most likely drug therapy problem?",o:["A. Needs additional drug therapy","B. Inappropriate drug selection","C. Unnecessary drug therapy","D. Adverse drug reaction"],a:0,e:["✅ A (Needs additional drug therapy): Neonates require Ampicillin added to cover Listeria monocytogenes. Function: Broadens empirical bacterial coverage.<span class='am'>✅ ትክክለኛ መልስ (A): ጨቅላ ሕፃናት Listeria የተባለውን ባክቴሪያ ለመግደል ተጨማሪ Ampicillin ያስፈልጋቸዋል።</span>","❌ B, C, D: Ceftriaxone/vancomycin cover other pathogens; empirical therapy is essential and no ADR occurred.<span class='am'>❌ B, C, D ያልሆኑበት ምክንያት፡ የተሰጡት መድኃኒቶች አስፈላጊ ናቸው፤ የጎደለው ተጨማሪ መድኃኒት ነው።</span>"]},
+{q:"3. An eight-year-old male patient came to a dermatology clinic accompanied by his mother. On examination, she has a central clearing surrounded by an advancing red, scaly, elevated border. A KOH test was done and the diagnosis is Tineacapitis. His current medication is griseofulvin 250mg daily for 6 weeks. What is the most appropriate non-pharmacologic intervention for this patient?",o:["A. Avoid fatty food","B. Take the medicine with fatty food.","C. Take the medicine before food","D. Take the drug on empty stomach."],a:1,e:["✅ B (Take with fatty food): Griseofulvin is fat-soluble; fatty meals increase bile and GI absorption. Function: Antifungal for scalp ringworm.<span class='am'>✅ ትክክለኛ መልስ (B): Griseofulvin በቅባት ስለሚሟሟ ከቅባት ምግብ ጋር ሲወሰድ በደንብ ይመጠጣል። ተግባር፡ የጭንቅላት ፈንገስ ያክማል።</span>","❌ A, C, D: Taking without fat or on an empty stomach causes poor absorption and treatment failure.<span class='am'>❌ A, C, D ያልሆኑበት ምክንያት፡ ያለ ቅባት ወይም በባዶ ሆድ ሲወሰድ በደንብ አይመጠጥም።</span>"]},
+{q:"4. A 62-year-old male patient was admitted to a surgery ward to undergo gastroduodenal surgery. One hour before the surgery, he was given ceftriaxone 1gm IV and the treatment continued for five days after the surgery. What is the most appropriate measure to be taken for this condition?",o:["A. Recommending to add neomycin","B. Recommending to stop ceftriaxone","C. Replacing ceftriaxone with cefazolin","D. Recommend to increase the dose of ceftriaxone to 1g BID"],a:1,e:["✅ B (Stop ceftriaxone): Surgical prophylaxis should stop within 24h post-op; 5 days risks resistance and C. difficile.<span class='am'>✅ ትክክለኛ መልስ (B): ከቀዶ ጥገና በኋላ የሚሰጥ የመከላከያ አንቲባዮቲክ በ24 ሰዓት ውስጥ መቆም አለበት።</span>","❌ A, C, D: No active infection exists on post-op day 5 to justify adding, switching, or increasing antibiotics.<span class='am'>❌ A, C, D ያልሆኑበት ምክንያት፡ ኢንፌክሽን ስለሌለ መድኃኒቱን ማቆም ብቻ ነው የሚገባው።</span>"]},
+{q:"5. A 23-year-old newly diagnosed HIV patient came to the ART clinic to take her medication after getting adequate counseling from the health care provider. Her laboratory result shows a CD4 count of 450 cells/mm3. What is the most preferred fistline regimen for this case?",o:["A. AZT (or ABC) + 3TC + RAL","B. TDF + 3TC (or FTC) + EFV","C. TDF + 3TC (or FTC) + DTG","D. ABC + 3TC + DTG"],a:2,e:["✅ C (TDF + 3TC + DTG): Preferred first-line adult ART regimen due to high potency and resistance barrier.<span class='am'>✅ ትክክለኛ መልስ (C): TDF + 3TC + DTG ለአዋቂዎች ተመራጭ የመጀመሪያ ደረጃ የፀረ-ኤችአይቪ መድኃኒት ነው።</span>","❌ A, B, D: Alternative regimens used only when TDF or DTG cannot be used.<span class='am'>❌ A, B, D ያልሆኑበት ምክንያት፡ TDF ወይም DTG መውሰድ ለማይችሉ ታካሚዎች በአማራጭነት የሚሰጡ ናቸው።</span>"]},
+
+      { q: "71. Physician prescribes amoxicillin/clavulanate suspension 5ml BID for 7 days without mentioning strength.", options: ["A. Consulting colleagues", "B. Contacting the physician", "C. Specifying strength", "D. Dispensing available"], answer: 1, exp: ["<strong>✅ B (Contacting the physician):</strong> Multiple strengths exist (e.g., 125/31.25, 250/62.5, 400/57 mg/5mL); pharmacist must verify with prescriber.<span class='am'><strong>✅ ትክክለኛ መልስ (B):</strong> የተለያዩ ጥንካሬዎች ስላሉ ሐኪሙን በቀጥታ ማነጋገር ግዴታ ነው።</span>"] },
+    { q: "72. Extemporaneous 30g medicated cream (Salicylic acid 2%, Sulphur 3% in aqueous cream). Beyond-use date?", options: ["A. 1 week", "B. 4 weeks", "C. 8 weeks", "D. 16 weeks"], answer: 1, exp: ["<strong>✅ B (4 weeks):</strong> Water-containing topical/dermal compounded formulations without preservatives have a standard BUD of 30 days (4 weeks).<span class='am'><strong>✅ ትክክለኛ መልስ (B):</strong> በውኃ የተዘጋጀ የቆዳ ክሬም የመጠቀሚያ ጊዜው 4 ሳምንታት (30 ቀን) ነው።</span>"] },
+    { q: "73. Newly diagnosed T1DM patient collects 3 vials of insulin. Appropriate storage labeling?", options: ["A. All in fridge", "B. All at room temp", "C. Two at room temp, one in fridge", "D. Two in fridge, started one at room temp"], answer: 3, exp: ["<strong>✅ D (Two in fridge, started one at room temp):</strong> Unopened vials stay refrigerated (2–8°C); the in-use vial is kept at room temperature (up to 28 days) to reduce injection pain.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> ያልተከፈቱት 2 ብልቃጦች ማቀዝቀዣ ውስጥ፣ የተከፈተው አንዱ ግን በክፍል ሙቀት ይቀመጣል።</span>"] },
+    { q: "74. Heavy exudative wound from car accident 2 days ago. Appropriate dressing?", options: ["A. Film Dressings", "B. Adhesive plaster", "C. Absorbent cotton", "D. Impregnated Gauze"], answer: 2, exp: ["<strong>✅ C (Absorbent cotton):</strong> High-exudate wounds require highly absorbent materials to soak up fluid and prevent maceration.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> ብዙ ፈሳሽ የሚያወጣ ቁስል ፈሳሹን የሚመጥ Absorbent cotton ያስፈልገዋል።</span>"] },
+    { q: "75. 5-year-old prescribed cotrimoxazole 240mg/5ml suspension 5ml BID for 5 days. Counseling?", options: ["A. Before meal", "B. With fatty meal", "C. Shake it well before use", "D. Avoid cheese and eggs"], answer: 2, exp: ["<strong>✅ C (Shake it well before use):</strong> Suspensions settle upon standing; shaking ensures uniform drug distribution and accurate dosing.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> Suspension ስለሆነ መድኃኒቱ እንዳይዘቅጥ ከመጠቀም በፊት በደንብ መነቅነቅ አለበት።</span>"] },
+    { q: "76. 55-year-old male on metoprolol and nitroglycerine PRN is prescribed sildenafil 25mg. Why refuse dispensing?", options: ["A. Causes hypertension", "B. Contraindicated in elderly", "C. Contraindicated with metoprolol", "D. Contraindicated with nitro-glycerine"], answer: 3, exp: ["<strong>✅ D (Contraindicated with nitro-glycerine):</strong> Concurrent PDE-5 inhibitors and nitrates cause synergistic vasodilation and life-threatening hypotension.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> Sildenafil እና Nitroglycerine አብረው ሲወሰዱ ለሕይወት አስጊ የሆነ የደም ግፊት መውረድ ያስከትላሉ።</span>"] },
+    { q: "77. 20-year-old on fluoxetine 20mg daily for GAD for 1 week wants to stop due to no improvement. Advice?", options: ["A. Discontinue", "B. Increase to 20mg BID", "C. Switch to amitriptyline", "D. Continue medication to achieve optimal improvement"], answer: 3, exp: ["<strong>✅ D (Continue medication):</strong> SSRIs require 2–4 weeks (up to 6 weeks) to reach full anxiolytic/antidepressant effect.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> Fluoxetine ሙሉ ውጤት ለማሳየት ከ2–4 ሳምንት ስለሚፈጅ ሳያቋርጥ እንዲቀጥል መምከር ያስፈልጋል።</span>"] },
+    { q: "78. 30-year-old started 4-drug anti-TB regimen this morning and has orange urine without other symptoms. Advice?", options: ["A. Refer for severe UTI", "B. Give ciprofloxacin", "C. Assure patient it is due to medications", "D. Stop medication for a week"], answer: 2, exp: ["<strong>✅ C (Assure patient):</strong> Rifampin harmlessly turns urine, tears, and sweat orange-red; reassurance prevents non-adherence.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> Rifampin የሽንት ቀለምን ወደ ብርቱካናማ መቀየሩ የተለመደ እና ጉዳት የሌለው ስለሆነ ታካሚውን ማረጋጋት ያስፈልጋል።</span>"] },
+    { q: "79. 32-year-old female develops epigastric pain after oral diclofenac 50mg post-myomectomy. Pharmacist solution?", options: ["A. Decrease dose to 25mg", "B. Change tablet to suppository", "C. Change to aspirin", "D. Change to ibuprofen"], answer: 1, exp: ["<strong>✅ B (Change tablet to suppository):</strong> Rectal diclofenac bypasses direct gastric mucosal irritation while maintaining analgesia.<span class='am'><strong>✅ ትክክለኛ መልስ (B):</strong> ጨጓራን እንዳይጎዳ ክኒኑን በፊንጢጣ በሚገባ (Suppository) መቀየር ተገቢ ነው።</span>"] },
+    { q: "80. Mother requests cough suppressant for 6-year-old with high-grade fever, productive cough, and chills for 3 days.", options: ["A. Refer to clinic or hospital", "B. Reassure it resolves itself", "C. Dispense chlorpheniramine", "D. Dispense amoxicillin OTC"], answer: 0, exp: ["<strong>✅ A (Refer to clinic or hospital):</strong> High fever, chills, and productive cough suggest bacterial pneumonia requiring medical evaluation.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> ከፍተኛ ትኩሳት፣ ብርድ ብርድ ማለት እና አክታ የሳንባ ምች ምልክት ስለሆኑ ወደ ሆስፒታል መላክ ግዴታ ነው።</span>"] },
+    { q: "81. Female received betamethasone 0.1% cream and 0.1% ointment for vitiligo on face and neck. How to apply?", options: ["A. No difference", "B. Cream first then ointment", "C. Cream on face and ointment on neck", "D. Ointment on face and cream on neck"], answer: 2, exp: ["<strong>✅ C (Cream on face and ointment on neck):</strong> Creams are lighter, less greasy, and cosmetically suitable for the face; ointments are thicker for the neck.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> ክሬም ቀላል ስለሆነ ለፊት፣ ቅባት (Ointment) ደግሞ ወፍራም ስለሆነ ለአንገት ይውላል።</span>"] },
+    { q: "82. Reconstituted amoxicillin+clavulanate suspension labeled 'store at 2 to 8°C'. Best home storage?", options: ["A. Frozen", "B. Fridge upper shelf", "C. Fridge lower shelf", "D. Room temperature"], answer: 2, exp: ["<strong>✅ C (Fridge lower shelf):</strong> Storing on the lower shelf maintains 2–8°C while preventing accidental freezing near the freezer compartment.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> መድኃኒቱ እንዳይቀዘቅዝ (Freeze እንዳይሆን) በማቀዝቀዣው ታችኛው መደርደሪያ መቀመጥ አለበት።</span>"] },
+    { q: "83. Prescription for silver sulfadiazine 1% cream daily on infected burns. Equipment to provide?", options: ["A. Atomizer", "B. Sterile applicator", "C. Suture and needles", "D. Sterile water bottle"], answer: 1, exp: ["<strong>✅ B (Sterile applicator):</strong> Burn wounds are highly susceptible to infection; sterile applicators/gloves prevent microbial contamination.<span class='am'><strong>✅ ትክክለኛ መልስ (B):</strong> የተቃጠለ ቆዳ በቀላሉ ስለሚመረዝ ንጹህ በሆነ (Sterile applicator) መቀባት አለበት።</span>"] },
+    { q: "84. Decontamination procedure before reusing a reusable syringe and needle?", options: ["A. Cleaning", "B. Disinfection", "C. Sterilization", "D. Boiling at 60°C"], answer: 2, exp: ["<strong>✅ C (Sterilization):</strong> Critical items entering sterile tissue/vascular system require complete elimination of all microorganisms including spores.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> በደም ሥር የሚገቡ መርፌዎች ሙሉ በሙሉ ከጀርም እና ከስፖር በSterilization መጽዳት አለባቸው።</span>"] },
+    { q: "85. Arranging dispensing items by expiry date to prevent wastage. Which medical supply needs most attention?", options: ["A. Cotton", "B. Thermometer", "C. Elastic bandage", "D. Pregnancy test kits"], answer: 3, exp: ["<strong>✅ D (Pregnancy test kits):</strong> Diagnostic test kits contain biological antibodies/reagents with relatively short shelf-lives.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> የእርግዝና መመርመሪያ ኪቶች ኬሚካል ስለያዙ ቶሎ የመጠቀሚያ ጊዜያቸው ያልፋል።</span>"] },
+    { q: "86. Pharmacist receives pregnancy test kits from supplier. Most important info to document?", options: ["A. Length, batch, expiry", "B. Packing labels, batch number, and expiry date", "C. Labels, weight, expiry", "D. Labels, batch, weight"], answer: 1, exp: ["<strong>✅ B (Packing labels, batch number, and expiry date):</strong> Essential for traceability, quality assurance, and FEFO inventory tracking.<span class='am'><strong>✅ ትክክለኛ መልስ (B):</strong> የማሸጊያ መለያ፣ ባች ቁጥር እና የመጠቀሚያ ጊዜ ለጥራት ቁጥጥር መመዝገብ አለባቸው።</span>"] },
+    { q: "87. 48-year-old diabetic wants a glucometer for home monitoring. Most important specifications to check?", options: ["A. Battery life, screen size", "B. Range, screen size", "C. Precision, accuracy, and measurement range", "D. Strip color, accuracy, range"], answer: 2, exp: ["<strong>✅ C (Precision, accuracy, and measurement range):</strong> Core analytical performance parameters ensuring reliable blood glucose readings.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> ትክክለኛነት (Accuracy)፣ ወጥነት (Precision) እና የመለኪያ ወሰን ዋና መስፈርቶች ናቸው።</span>"] },
+    { q: "88. Store manager receives disposable gloves. Appropriate category for documentation?", options: ["A. Medicine", "B. Medical device", "C. Medical supplies", "D. Medical equipment"], answer: 2, exp: ["<strong>✅ C (Medical supplies):</strong> Single-use consumable items (gloves, syringes, gauze) are classified as medical supplies.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> አንዴ ተጠቅመን የምንጥላቸው ዕቃዎች በMedical supplies ስር ይመዘገባሉ።</span>"] },
+    { q: "89. 48-year-old hypertensive engineer wants to buy a home BP monitor for daily records. Pharmacist decision?", options: ["A. Refer to physician", "B. Deny dispensing", "C. Dispense and demonstrate digital BP apparatus", "D. Dispense manual apparatus"], answer: 2, exp: ["<strong>✅ C (Dispense and demonstrate digital BP apparatus):</strong> Automated digital monitors are validated and easiest for patients to use accurately at home.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> ታካሚው በቤቱ በቀላሉ እንዲለካ ዲጂታል የደም ግፊት መለኪያ ሰጥቶ አጠቃቀሙን ማሳየት ተገቢ ነው።</span>"] },
+
+      { q: "141. Six-month-old infant needs 0.9% normal saline IV but peripheral veins are invisible. Appropriate medical supply?", options: ["A. Spinal needle", "B. Scalp vein set", "C. Oxygen nasal prong", "D. IV Cannula 22G"], answer: 1, exp: ["<strong>✅ B (Scalp vein set):</strong> Butterfly/scalp vein sets are designed for superficial scalp veins in infants when limb veins are inaccessible.<span class='am'><strong>✅ ትክክለኛ መልስ (B):</strong> በሕፃናት ላይ የእጅና የእግር ደም ሥር ሳይታይ ሲቀር በጭንቅላት ደም ሥር ለመስጠት Scalp vein set ያገለግላል።</span>"] },
+    { q: "142. Geriatric man with urinary incontinence needs external equipment to collect sudden urination. Selected medical supply?", options: ["A. Condom Catheter", "B. Foley Catheter", "C. Colostomy bag", "D. Urine bag"], answer: 0, exp: ["<strong>✅ A (Condom Catheter):</strong> External sheath catheter worn over the penis for male incontinence without urethral insertion.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> ሽንትን መቆጣጠር ለማይችል ወንድ ታካሚ ከውጭ በመልበስ ሽንት ለመሰብሰብ Condom Catheter ያገለግላል።</span>"] },
+    { q: "143. MOH estimates only total pharmaceutical budget requirements for newly built hospitals, not specific drug quantities. Method?", options: ["A. Morbidity", "B. Consumption", "C. Proxy-consumption", "D. Service-level projection of budget requirements"], answer: 3, exp: ["<strong>✅ D (Service-level projection):</strong> Estimates financial/budget needs based on facility type and utilization rather than itemized drug counts.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> የእያንዳንዱን መድኃኒት ብዛት ሳይሆን አጠቃላይ የበጀት ፍላጎትን ለመገመት Service-level projection ያገለግላል።</span>"] },
+    { q: "144. Hospital lacks reliable inventory or morbidity data for past years. Best annual quantification method?", options: ["A. Morbidity", "B. Consumption", "C. Proxy consumption", "D. Service-level projection"], answer: 2, exp: ["<strong>✅ C (Proxy consumption):</strong> Extrapolates consumption data from comparable facilities/regions when local data are unavailable.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> የፍጆታ ሆነ የበሽታ መረጃ ከሌለ የሌላ ተመሳሳይ ሆስፒታል መረጃን መጠቀም Proxy consumption ይባላል።</span>"] },
+    { q: "145. Ginbot 1–Sene 30 (2 months): Beginning 100, Received 200, Expired 50, Ending 50 packs DTG. Consumption, Max (4 mos), and Order quantity?", options: ["A. 200, 400, and 350", "B. 200, 800, and 750", "C. 250, 1000, and 950", "D. 350, 1400, and 1350"], answer: 0, exp: ["<strong>✅ A (200, 400, and 350):</strong> Consumption = (100+200)-(50+50) = 200; AMC = 200/2 = 100; Max = 100×4 = 400; Order = 400-50 = 350.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> ፍጆታ = 200፣ ከፍተኛ ክምችት (Max) = 400፣ የሚታዘዝ ብዛት = 350 ነው።</span>"] },
+    { q: "146. Min = 2 mos, Max = 4 mos. Ceftriaxone AMC = 1000 vials, Stock on hand = 5000 vials. Months of Stock (MOS) and status?", options: ["A. 3 and according to plan", "B. 0.5 and emergency", "C. 2 and minimum", "D. 5 and overstock"], answer: 3, exp: ["<strong>✅ D (5 and overstock):</strong> MOS = 5000 / 1000 = 5 months, which exceeds the 4-month maximum level (Overstock).<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> 5000 / 1000 = 5 ወር (ከ4 ወር በላይ ስለሆነ Overstock ነው)።</span>"] },
+    { q: "147. Supply hub estimates vaccine needs using coverage plan, wastage rate, birth registration, and population size. Method?", options: ["A. Immunization session size", "B. Proxy consumption", "C. Target population method", "D. Consumption method"], answer: 2, exp: ["<strong>✅ C (Target population method):</strong> Calculates vaccine doses based on demographic birth cohort, target coverage, and wastage factor.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> የሕዝብ ብዛት፣ የልደት መረጃ እና የብክነት መጠንን ተጠቅሞ የክትባት ፍላጎት ማስላት Target population method ይባላል።</span>"] },
+    { q: "148. FSN analysis shows majority of products have an inventory turnover ratio less than 1. Product category?", options: ["A. Fast-moving", "B. Slow-moving", "C. Non-moving", "D. Moderate-moving"], answer: 2, exp: ["<strong>✅ C (Non-moving):</strong> Items with inventory turnover ratio < 1 have not turned over even once during the review period.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> የክምችት ዝውውር ሬሾ ከ1 በታች የሆነባቸው መድኃኒቶች Non-moving ይባላሉ።</span>"] },
+    { q: "149. Primary financial source for free health program drugs (anti-TB, ARVs, antimalarials, vaccines) in Ethiopia?", options: ["A. Bank loan", "B. Government budget", "C. Internal revenue", "D. USAID, GAVI, World Bank, Global Fund"], answer: 3, exp: ["<strong>✅ D (USAID, GAVI, World Bank, Global Fund):</strong> Major international donors fund vertical public health program commodities.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> በነፃ የሚታደሉ የጤና ፕሮግራም መድኃኒቶች ዋነኛ የገንዘብ ምንጮች ዓለም አቀፍ ለጋሾች ናቸው።</span>"] },
+    { q: "150. City pharmacy minimizes storage space using forced-ordering delivery trucks from multiple local suppliers with zero stockouts. Lead time (weeks)?", options: ["A. Zero", "B. One", "C. Two", "D. Four"], answer: 0, exp: ["<strong>✅ A (Zero):</strong> Same-day/immediate delivery from abundant local suppliers results in an effective lead time of zero weeks.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> ብዙ አቅራቢዎች ባሉበት ከተማ ወዲያውኑ ስለሚደርስ የማድረሻ ጊዜው (Lead time) Zero ነው።</span>"] },
+    { q: "151. Procurement plan objective for routine products (low supply risk, low profit impact) in Kraljic matrix?", options: ["A. Secure availability", "B. Transaction cost reduction", "C. Find discounts", "D. Get optimal supplier"], answer: 1, exp: ["<strong>✅ B (Transaction cost reduction):</strong> Streamlining and automating orders reduces administrative processing costs for routine items.<span class='am'><strong>✅ ትክክለኛ መልስ (B):</strong> ለመደበኛ ዕቃዎች (Routine products) ዋናው ዓላማ የግዥ ሂደት ወጪን መቀነስ ነው።</span>"] },
+    { q: "152. Hospital installs sophisticated lab analyzer with a closed reagent system. Preferred procurement method?", options: ["A. Shopping", "B. Sole source", "C. Competitive bidding", "D. Requests for quotations"], answer: 1, exp: ["<strong>✅ B (Sole source):</strong> Closed-system equipment accepts reagents exclusively from the original manufacturer.<span class='am'><strong>✅ ትክክለኛ መልስ (B):</strong> በአንድ ኩባንያ ሪኤጀንት ብቻ የሚሰራ ማሽን ሲገዛ Sole source (Direct procurement) ይመረጣል።</span>"] },
+    { q: "153. Tender document specification to promote drug affordability and competition from multiple suppliers?", options: ["A. Specific delivery dates", "B. Quantities", "C. Quality assurance", "D. Procurement by generic name"], answer: 3, exp: ["<strong>✅ D (Procurement by generic name):</strong> Generic tendering eliminates brand monopolies and enables competitive multi-supplier bidding.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> መድኃኒቶችን በዋናው ሳይንሳዊ ስማቸው (Generic name) መግዛት ውድድርን ይጨምራል፤ ዋጋም ይቀንሳል።</span>"] },
+    { q: "154. Technical specification needing focus when tendering slow-moving medical supplies?", options: ["A. Shelf life", "B. Dosage form", "C. Generic name", "D. Package labeling"], answer: 0, exp: ["<strong>✅ A (Shelf life):</strong> Requiring long remaining shelf-life prevents slow-moving items from expiring before utilization.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> በዝግታ የሚወጡ ዕቃዎች ጊዜያቸው እንዳያልፍ ረጅም የመጠቀሚያ ጊዜ (Shelf life) መጠየቅ ወሳኝ ነው።</span>"] },
+    { q: "155. Consumption: 50, 45, 55, 60 boxes over 4 months; stockout days: 5, 7, 3, 0 (total 15 days = 0.5 mo). Adjusted AMC?", options: ["A. 50", "B. 55", "C. 60", "D. 65"], answer: 2, exp: ["<strong>✅ C (60):</strong> Total = 210 boxes; Active months = 4 - (15/30) = 3.5 mos; Adjusted AMC = 210 / 3.5 = 60 boxes/month.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> 210 / 3.5 ወራት = 60 ሳጥኖች በወር።</span>"] },
+    { q: "156. Storage area for humidity-damaged capsules awaiting audit and disposal?", options: ["A. Separated area", "B. Lockable cabinet", "C. Top of shelves", "D. Adequate ventilation"], answer: 0, exp: ["<strong>✅ A (Separated area):</strong> Damaged/expired stock must be physically isolated from usable inventory to prevent accidental dispensing.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> የተበላሹ መድኃኒቶች በስህተት እንዳይታደሉ በተለየ ቦታ (Separated area) መቀመጥ አለባቸው።</span>"] },
+    { q: "157. Older stock has longer expiry than newly purchased stock. Storage procedure to prevent expiry?", options: ["A. Arrange medicines in a manner suitable for FEFO", "B. Dispose damaged drugs", "C. Avoid insecticides", "D. Organize by FIFO"], answer: 0, exp: ["<strong>✅ A (FEFO - First-Expired, First-Out):</strong> Issuing shortest-dated batches first prevents expiration regardless of arrival date.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> የመጠቀሚያ ጊዜያቸው ቅርብ የሆኑትን ቀድሞ የማውጣት ዘዴ (FEFO) መጠቀም ያስፈልጋል።</span>"] },
+    { q: "158. Pharmacy head prefers stock cards over bin cards for expenditure audit. Parameter of interest?", options: ["A. Expiry date", "B. Product Price", "C. Batch number", "D. Ending balance"], answer: 1, exp: ["<strong>✅ B (Product Price):</strong> Stock cards record unit prices/financial values, whereas bin cards track only physical quantities.<span class='am'><strong>✅ ትክክለኛ መልስ (B):</strong> Stock card የመድኃኒቱን ዋጋ (Product Price) ስለሚመዘግብ ለወጪ ኦዲት ይጠቅማል።</span>"] },
+    { q: "159. Appropriate disposal mechanism for used and damaged syringes collected from wards?", options: ["A. Landfill", "B. Recycling", "C. Autoclave", "D. Incinerator"], answer: 3, exp: ["<strong>✅ D (Incinerator):</strong> High-temperature incineration safely destroys infectious sharps and prevents needlestick injuries.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> ያገለገሉ መርፌዎች በከፍተኛ ሙቀት በሚያቃጥል ማሽን (Incinerator) መወገድ አለባቸው።</span>"] },
+    { q: "160. Ordered 1000 boxes, supplier delivered 800 boxes. Supplier service level percentage?", options: ["A. 20", "B. 60", "C. 75", "D. 80"], answer: 3, exp: ["<strong>✅ D (80):</strong> Service level (fill rate) = (800 / 1000) × 100 = 80%.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> (800 / 1000) × 100 = 80% ነው።</span>"] },
+
+      { q: "161. Mode of transportation to significantly shorten lead time for imported diagnostic imaging machine?", options: ["A. Air", "B. Sea", "C. Rail", "D. Land"], answer: 0, exp: ["<strong>✅ A (Air):</strong> Air freight offers the fastest transit time for urgent or high-value international shipments.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> ከውጭ ሀገር የሚመጡ ዕቃዎችን የማጓጓዣ ጊዜ ለማሳጠር በጣም ፈጣኑ የአየር ትራንስፖርት (Air) ነው።</span>"] },
+    { q: "162. Appropriate storage and transport zone for Hepatitis B vaccine?", options: ["A. Uncontrolled-high security", "B. Controlled-high security", "C. Uncontrolled-normal", "D. Cold storage with 2-8 degrees centigrade normal security"], answer: 3, exp: ["<strong>✅ D (Cold storage 2–8°C normal security):</strong> HepB vaccine is freeze-sensitive and must be kept refrigerated at 2–8°C.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> የሄፓታይተስ ቢ ክትባት በ2–8°C ቀዝቃዛ ማከማቻ ውስጥ መቀመጥ አለበት።</span>"] },
+    { q: "163. Economic damage caused by poor distribution management and long lead times after dispatch?", options: ["A. Theft", "B. Misdirection", "C. Unnecessary stock", "D. Commodities that expire before they are used"], answer: 3, exp: ["<strong>✅ D (Expire before use):</strong> Transit delays consume shelf-life, causing products to expire prior to patient use.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> ረጅም የማድረሻ ጊዜ መድኃኒቶች ጥቅም ላይ ሳይውሉ ጊዜያቸው እንዲያልፍ ያደርጋል።</span>"] },
+    { q: "164. Medication group counted daily and reconciled with inventory records to prevent theft/abuse?", options: ["A. Narcotics", "B. NSAIDs", "C. Antitussives", "D. Cough suppressants"], answer: 0, exp: ["<strong>✅ A (Narcotics):</strong> Controlled narcotic analgesics require strict daily physical counts and register reconciliation.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> የናርኮቲክ መድኃኒቶች በየቀኑ መቆጠርና ከመዝገብ ጋር መመሳከር አለባቸው።</span>"] },
+    { q: "165. Accepted variation application by EFDA for a registered medicine?", options: ["A. Route of administration", "B. Active pharmaceutical ingredient", "C. Dosage form", "D. Change in product labeling and packaging"], answer: 3, exp: ["<strong>✅ D (Labeling and packaging):</strong> Changes to API, dosage form, or route require a new registration application; labeling/packaging is a variation.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> የማሸጊያ እና መለያ ለውጥ እንደ Variation ይቀርባል፤ ሌሎቹ ግን አዲስ ምዝገባ ይጠይቃሉ።</span>"] },
+    { q: "166. Full review of all GMP aspects in a newly established manufacturing facility. Inspection type?", options: ["A. Special", "B. Routine", "C. Concise", "D. Follow-up"], answer: 1, exp: ["<strong>✅ B (Routine):</strong> Comprehensive, full-scale GMP inspection of an entire facility is a routine inspection.<span class='am'><strong>✅ ትክክለኛ መልስ (B):</strong> ሁሉንም የGMP ክፍሎች ሙሉ በሙሉ የሚፈትሽ Routine inspection ይባላል።</span>"] },
+    { q: "167. Audit of limited GMP requirements selected as performance indicators and to check changes since last inspection?", options: ["A. Special", "B. Routine", "C. Concise", "D. Follow-up"], answer: 2, exp: ["<strong>✅ C (Concise):</strong> Abbreviated inspection focusing on key indicators and recent changes for previously compliant firms.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> በተመረጡ ውስን የGMP መስፈርቶች ላይ የሚደረግ አጭር ፍተሻ Concise inspection ይባላል።</span>"] },
+    { q: "168. Legal obligation of a pharmaceutical manufacturer operating in Ethiopia?", options: ["A. Waived from quality/safety", "B. Unapproved port import", "C. Ensuring the quality and safety of raw materials and the legality of its supplier", "D. Waived from GMP"], answer: 2, exp: ["<strong>✅ C (Ensuring quality/safety of raw materials & supplier legality):</strong> Manufacturers are legally accountable for input quality and licensed sourcing.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> አምራቹ የጥሬ ዕቃዎችን ጥራት እና የአቅራቢውን ሕጋዊነት የማረጋገጥ ግዴታ አለበት።</span>"] },
+    { q: "169. EFDA full review of all GMP components in a newly established plant. Inspection type?", options: ["A. Routine", "B. Concise", "C. Special", "D. Follow-up"], answer: 0, exp: ["<strong>✅ A (Routine):</strong> Complete review of all GMP systems constitutes a routine inspection.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> ሁሉንም የGMP ዘርፎች በጥልቀት የሚፈትሽ መደበኛ ፍተሻ Routine inspection ይባላል።</span>"] },
+    { q: "170. Renewal timeframe for a pharmaceutical wholesale Certificate of Competence (CoC) in Ethiopia?", options: ["A. One year", "B. Three years", "C. Four years", "D. Five years"], answer: 0, exp: ["<strong>✅ A (One year):</strong> Business/practice Certificates of Competence are renewed annually.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> የመድኃኒት ጅምላ ሻጭ የብቃት ማረጋገጫ ሰርተፊኬት በየአንድ ዓመቱ መታደስ አለበት።</span>"] },
+    { q: "171. Manufacturing penicillin and steroids in the same room causes cross-contamination. Violated GMP principle?", options: ["A. Premise", "B. Personnel", "C. Equipment", "D. Documentation"], answer: 0, exp: ["<strong>✅ A (Premise):</strong> Beta-lactams (penicillins) and potent steroids require dedicated, self-contained premises.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> ፔኒሲሊን እና ስቴሮይድ በአንድ ክፍል ማምረት የማምረቻ ቦታ (Premise) የGMP መርህን ይጥሳል።</span>"] },
+    { q: "172. Document potentially waived by EFDA during renewal of an SRA-approved product?", options: ["A. Latest SRA SmPC", "B. Signed cover letter", "C. Copy of valid GMP compliance report issued by the EFDA", "D. e-RIS application form"], answer: 2, exp: ["<strong>✅ C (EFDA GMP compliance report):</strong> Reliance/recognition pathways waive on-site EFDA GMP inspection reports for SRA-approved products.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> በSRA የጸደቀ መድኃኒት ሲታደስ የEFDA የGMP ፍተሻ ሪፖርት ሊታለፍ ይችላል።</span>"] },
+    { q: "173. Missed CTD module containing administrative and product information?", options: ["A. Module 1", "B. Module 2", "C. Module 3", "D. Module 4"], answer: 0, exp: ["<strong>✅ A (Module 1):</strong> Region-specific administrative forms, labeling, and SmPC belong in CTD Module 1.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> አስተዳደራዊ መረጃዎችን እና የምርት መግለጫዎችን የሚይዘው Module 1 ነው።</span>"] },
+    { q: "174. Requirement to certify medical representatives (promoters) by EFDA?", options: ["A. One year experience", "B. Not in EFDA database", "C. Valid for 5 years", "D. Signed letter from previous work office"], answer: 3, exp: ["<strong>✅ D (Signed letter from previous work office):</strong> Clearance/release letter from prior employer is required per EFDA promotional directive.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> የመድኃኒት አስተዋዋቂ ፈቃድ ለማውጣት ከቀድሞ መስሪያ ቤቱ የተሰጠ የመልቀቂያ/ማረጋገጫ ደብዳቤ ያስፈልጋል።</span>"] },
+    { q: "175. Pharmacovigilance method to investigate emerging hepatitis ADR specifically among HIV patients?", options: ["A. Intensified reporting", "B. Spontaneous reporting", "C. Cohort event monitoring", "D. Targeted spontaneous reporting"], answer: 3, exp: ["<strong>✅ D (Targeted spontaneous reporting):</strong> Focuses ADR reporting on a defined patient cohort (HIV) or specific suspected reaction.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> በተወሰነ የሕመምተኛ ቡድን (HIV) ላይ ያተኮረ የክትትል ዘዴ Targeted spontaneous reporting ይባላል።</span>"] },
+    { q: "176. Regulatory document approved by the House of People's Representatives?", options: ["A. Proclamation", "B. Constitution", "C. Regulation", "D. Directive"], answer: 0, exp: ["<strong>✅ A (Proclamation):</strong> Primary legislation enacted by Parliament (House of People's Representatives) is a Proclamation.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> በሕዝብ ተወካዮች ምክር ቤት የሚጸድቅ ሕግ አዋጅ (Proclamation) ይባላል።</span>"] },
+    { q: "177. Prerequisite requirement for importing Pethidine (narcotic) even after market authorization?", options: ["A. Valid 120 days", "B. Post office import", "C. Report within 10 days", "D. A special import permit from EFDA shall be a prerequisite"], answer: 3, exp: ["<strong>✅ D (Special import permit from EFDA):</strong> Every consignment of narcotic/psychotropic substances requires a separate EFDA special import permit.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> Pethidine ወደ ሀገር ለማስገባት ከEFDA ልዩ የማስመጫ ፈቃድ (Special import permit) ማግኘት ግዴታ ነው።</span>"] },
+    { q: "178. Court holds hospital liable for negligent dispensing error committed by its employed pharmacist. Liability category?", options: ["A. Vicarious liability", "B. Criminal liability", "C. Product liability", "D. Civil liability"], answer: 0, exp: ["<strong>✅ A (Vicarious liability):</strong> Legal doctrine holding an employer responsible for negligent acts of employees within the scope of employment.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> ሠራተኛው በሥራ ላይ ለፈጸመው ስህተት አሠሪው ተቋም ተጠያቂ የሚሆንበት አሠራር Vicarious liability ይባላል።</span>"] },
+    { q: "179. Pharmacist observes frequent ER admissions for uncontrolled diabetes and decides to research it. Research stage?", options: ["A. Stating objectives", "B. Topic identification", "C. Identifying method", "D. Statement of the problem"], answer: 3, exp: ["<strong>✅ D (Statement of the problem):</strong> Identifying and articulating the clinical gap/burden motivating the study.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> በድንገተኛ ክፍል ያለውን ክፍተት/ችግር መለየት Statement of the problem ደረጃ ነው።</span>"] },
+    { q: "180. Professor notes manuscript has an 'indistinct study design'. Criticized research component?", options: ["A. Result", "B. Objective", "C. Conclusion", "D. Methodology"], answer: 3, exp: ["<strong>✅ D (Methodology):</strong> Study design, sampling, and data collection procedures belong to the Methodology section.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> የጥናቱ ንድፍ (Study design) የሚገለጸው በMethodology ክፍል ውስጥ ነው።</span>"] },
+
+      { q: "181. Mother cannot accurately remember details of child's diarrhea episode from 2–3 months ago. Type of bias?", options: ["A. Recall bias", "B. Observer bias", "C. Information bias", "D. Interviewee bias"], answer: 0, exp: ["<strong>✅ A (Recall bias):</strong> Systematic error due to inaccurate or incomplete recollection of past events by participants.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> ያለፈውን ሁኔታ በትክክል ማስታወስ አለመቻል የሚፈጥረው ስህተት Recall bias ይባላል።</span>"] },
+    { q: "182. Ages of 10 pharmacists: 19, 20, 20, 21, 22, 24, 27, 27, 27, 34. Best measure of central tendency?", options: ["A. Mean", "B. Mode", "C. Median", "D. Percentiles"], answer: 2, exp: ["<strong>✅ C (Median):</strong> Because of the high outlier (34) skewing the distribution, the median (23) best represents the center.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> ጽንፍ የወጣ ቁጥር (34) ስላለ ተስማሚው የማዕከላዊ አዝማሚያ መለኪያ Median ነው።</span>"] },
+    { q: "183. Graph showing frequency distribution of a continuous variable in non-overlapping intervals?", options: ["A. Polygon", "B. Box plot", "C. Bar graph", "D. Histogram"], answer: 3, exp: ["<strong>✅ D (Histogram):</strong> Adjacent bars representing continuous numerical data grouped into class intervals.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> ተከታታይ ቁጥራዊ መረጃዎችን በተከፋፈሉ ክፍተቶች የሚያሳይ ግራፍ Histogram ይባላል።</span>"] },
+    { q: "184. Selecting every 3rd diabetic patient presenting to the clinic until reaching 300 participants. Sampling technique?", options: ["A. Simple Random", "B. Multi-Stage", "C. Systematic Sampling", "D. Stratified"], answer: 2, exp: ["<strong>✅ C (Systematic Sampling):</strong> Selecting every kth subject (k = 3) at regular intervals.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> በየሦስተኛው ታካሚ እየመረጡ ናሙና መውሰድ Systematic Sampling ይባላል።</span>"] },
+    { q: "185. Sponsor pressures pharmacist to exaggerate positive clinical trial benefits. Ethically appropriate action?", options: ["A. Comply with sponsor", "B. Withdraw", "C. Refuse to exaggerate the benefits and report the true results", "D. Consult colleagues"], answer: 2, exp: ["<strong>✅ C (Report true results):</strong> Scientific integrity and honesty (veracity) require objective, unbiased reporting of trial data.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> የጥናቱን ውጤት ሳያጋንኑ እውነተኛውን ውጤት ብቻ ሪፖርት ማድረግ ሙያዊ ግዴታ ነው።</span>"] },
+    { q: "186. Deciding fairly between an acquaintance's son and an unaccompanied foreigner for the last ICU bed. Ethical principle?", options: ["A. Fidelity", "B. Justice", "C. Autonomy", "D. Confidentiality"], answer: 1, exp: ["<strong>✅ B (Justice):</strong> Fair, equitable, and impartial allocation of scarce healthcare resources without favoritism.<span class='am'><strong>✅ ትክክለኛ መልስ (B):</strong> ውስን የሕክምና ሀብትን ያለ አድልዎ በፍትሐዊነት የመወሰን መርህ ፍትሐዊነት (Justice) ይባላል።</span>"] },
+    { q: "187. Pharmacist counsels TB patient on rifampin to use non-hormonal contraception to prevent unintended pregnancy. Principle?", options: ["A. Justice", "B. Veracity", "C. Beneficence", "D. Non-maleficence"], answer: 3, exp: ["<strong>✅ D (Non-maleficence):</strong> Preventing predictable drug-interaction harm (contraceptive failure/teratogenic risk) ('do no harm').<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> ሊከሰት የሚችልን ጉዳት አስቀድሞ መከላከል ጉዳት አለማድረስ (Non-maleficence) ነው።</span>"] },
+    { q: "188. Pharmacist posts on social media asking people to pray for a patient admitted for poisoning. Violated principle?", options: ["A. Fidelity", "B. Veracity", "C. Autonomy", "D. Confidentiality"], answer: 3, exp: ["<strong>✅ D (Confidentiality):</strong> Disclosing identifiable patient health information without consent breaches confidentiality.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> የታካሚውን የጤና ሚስጥር በማህበራዊ ሚዲያ ይፋ ማድረግ Confidentiality መጣስ ነው።</span>"] },
+    { q: "189. Head pharmacist calms conflict between clinical pharmacist and senior physician. Conflict resolution technique?", options: ["A. Active listening", "B. Blaming others", "C. Threatening language", "D. Person-centered criticism"], answer: 0, exp: ["<strong>✅ A (Active listening):</strong> Empathetic, non-judgmental listening de-escalates tension and builds mutual understanding.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> አለመግባባትን ለማርገብ የሚያገለግል ገንቢ ዘዴ በትኩረት ማዳመጥ (Active listening) ነው።</span>"] },
+    { q: "190. Archiving duration for a narcotic prescription (morphine 30mg) in Ethiopia?", options: ["A. Two years", "B. Three years", "C. Four years", "D. Five years"], answer: 3, exp: ["<strong>✅ D (Five years):</strong> Narcotic and psychotropic prescriptions must be retained for 5 years (ordinary prescriptions for 2 years).<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> የናርኮቲክ መድኃኒቶች ማዘዣ ወረቀት ቢያንስ ለ5 ዓመታት መቀመጥ አለበት።</span>"] },
+    { q: "191. Supervision finds drugs dispensed at health center with no invoices. Breached ethical standard?", options: ["A. Ensure that medicines are those approved for free", "B. Do not dispense POM without Rx", "C. Generic substitution", "D. Personally fill Rx"], answer: 0, exp: ["<strong>✅ A (Ensure medicines are approved for free):</strong> Dispensing without billing/invoices requires verifying authorization for free distribution.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> ያለ ደረሰኝ መድኃኒት ሲታደል በነፃ እንዲሰጡ የተፈቀዱ መሆናቸውን ማረጋገጥ ይገባል።</span>"] },
+    { q: "192. Uncoordinated teamwork and conflicts among pharmacists cancel morning OPD drug education. Communication barrier?", options: ["A. Simplicity of care", "B. Personality differences", "C. Generational similarity", "D. Collaborative behavior"], answer: 1, exp: ["<strong>✅ B (Personality differences):</strong> Interpersonal friction and conflicting styles disrupt team coordination.<span class='am'><strong>✅ ትክክለኛ መልስ (B):</strong> በባለሙያዎች መካከል የሚፈጠር ግጭት ዋነኛ የመግባባት እንቅፋት የባህሪ ልዩነት ነው።</span>"] },
+    { q: "193. Pharmacist greets patients by name with a warm smile, attentiveness, and friendly eye contact. Communication approach?", options: ["A. Openness", "B. Active listening", "C. Speaking plainly", "D. Shared decision-making"], answer: 0, exp: ["<strong>✅ A (Openness):</strong> Warmth, approachability, and welcoming body language demonstrate openness.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> ታካሚዎችን በስማቸው በሞቀ ሰላምታ እና ፈገግታ መቀበል Openness ይባላል።</span>"] },
+    { q: "194. Pharmacist refers patient back to physician for basic drug/diet counseling instead of answering fully. Lacked relational communication?", options: ["A. Affect", "B. Behavior", "C. Engagement", "D. Attending to need"], answer: 3, exp: ["<strong>✅ D (Attending to need):</strong> Failing to fulfill the patient's direct medication counseling need within the pharmacist's scope.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> ታካሚው ስለ መድኃኒቱ ሲጠይቅ በራሱ ኃላፊነት ማስረዳት ሲገባው ወደ ሐኪም መላኩ Attending to need ክፍተት ነው።</span>"] },
+    { q: "195. Pharmacist counsels patient to finish the entire course even after feeling better and not reduce dose. Drug group?", options: ["A. Anti-hypertensive", "B. Anti-psychotic", "C. Contraceptive", "D. Antibiotic"], answer: 3, exp: ["<strong>✅ D (Antibiotic):</strong> Incomplete antibiotic courses select for resistant bacterial strains.<span class='am'><strong>✅ ትክክለኛ መልስ (D):</strong> ምልክቱ ቢጠፋም እንኳን እስከ መጨረሻው መወሰድ ያለባቸው ፀረ-ባክቴሪያ (Antibiotics) ናቸው።</span>"] },
+    { q: "196. 22-year-old student chews an unidentified stimulant for studying for 2 years, causing constipation, cardiac, and mental issues. Substance?", options: ["A. Chewing Khat", "B. Smoking cigarettes", "C. Narcotics", "D. Tobacco"], answer: 0, exp: ["<strong>✅ A (Chewing Khat):</strong> Cathinone in khat causes CNS stimulation, tachycardia, psychosis, and GI constipation.<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> ለጥናት ማነቃቂያነት የሚወሰድ እና የሆድ ድርቀትና የልብ ምት መጨመር የሚያስከትል ጫት (Khat) ነው።</span>"] },
+    { q: "197. Clarification on Nicotine Replacement Therapy (NRT) during smoking cessation education?", options: ["A. Use along with smoking", "B. Available as injection", "C. He recommended it for withdrawal symptoms", "D. Solitary treatment"], answer: 2, exp: ["<strong>✅ C (Recommended for withdrawal symptoms):</strong> NRT supplies controlled nicotine to relieve cravings and withdrawal symptoms.<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> NRT ሲጋራ ሲቆም የሚመጣውን የሱስ ማቋረጥ ምልክት (Withdrawal symptoms) ለመቀነስ ያገለግላል።</span>"] },
+    { q: "198. 30-year-old woman develops fever, back pain, and discharge one week after clinic IUD insertion. Health risk?", options: ["A. Iatrogenic Infections", "B. Endogenous Infections", "C. Urinary tract infections", "D. STIs"], answer: 0, exp: ["<strong>✅ A (Iatrogenic Infections):</strong> Infection introduced as a direct complication of a medical/clinical procedure (IUD insertion).<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> በሕክምና ሂደት (IUD ማስገባት) ምክንያት የሚመጣ ኢንፌክሽን Iatrogenic infection ይባላል።</span>"] },
+    { q: "199. Health educator counsels a single mother whose child has recurrent diarrhea on ORS and hygiene. Health education target?", options: ["A. Group", "B. Individual", "C. Population", "D. Community"], answer: 1, exp: ["<strong>✅ B (Individual):</strong> One-on-one counseling tailored to an individual patient/caregiver.<span class='am'><strong>✅ ትክክለኛ መልስ (B):</strong> ለአንዲት እናት ብቻ የሚሰጥ ትምህርት የግል (Individual) የጤና ትምህርት ነው።</span>"] },
+    { q: "200. Three friends share irrational antibiotic habits (taking for all RTIs, stopping early, using for self-limiting illnesses). Main risk?", options: ["A. Drug interactions", "B. Non adherence", "C. Resistance of antimicrobial agents", "D. Uses of antimicrobials"], answer: 2, exp: ["<strong>✅ C (Resistance of antimicrobial agents):</strong> Misuse and incomplete dosing of antibiotics directly drive antimicrobial resistance (AMR).<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> አንቲባዮቲክን ያለ አግባብ መጠቀም እና ማቋረጥ ለመድኃኒት መላመድ (Antimicrobial resistance) ይዳርጋል።</span>"] }
+
+  ];
+
+let currentIndex = 0;
+let score = 0;
+let userAnswers = new Array(questions.length).fill(null);
+
+function initJumpSelect() {
+    const sel = document.getElementById("jump-select");
+    sel.innerHTML = "";
+    questions.forEach((_, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.innerText = "ጥያቄ " + (idx + 1);
+        sel.appendChild(opt);
+    });
+}
+
+function loadQuestion() {
+    const currentQ = questions[currentIndex];
+    document.getElementById("progress-badge").innerText = (currentIndex + 1) + " / " + questions.length;
+    document.getElementById("score-badge").innerText = "ውጤት: " + score;
+    document.getElementById("jump-select").value = currentIndex;
+    document.getElementById("question-text").innerText = currentQ.q;
+
+    const optionsContainer = document.getElementById("options-container");
+    optionsContainer.innerHTML = "";
+
+    const expBox = document.getElementById("explanation-box");
+    const expContent = document.getElementById("explanation-content");
+
+    currentQ.options.forEach((opt, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerText = opt;
+        btn.onclick = () => selectOption(index);
+
+        if (userAnswers[currentIndex] !== null) {
+            btn.disabled = true;
+            if (index === currentQ.answer) {
+                btn.classList.add("correct");
+            } else if (index === userAnswers[currentIndex]) {
+                btn.classList.add("wrong");
+            }
+        }
+        optionsContainer.appendChild(btn);
+    });
+
+    if (userAnswers[currentIndex] !== null) {
+        expContent.innerHTML = currentQ.exp.map(item => "<div class='exp-item'>" + item + "</div>").join("");
+        expBox.style.display = "block";
+    } else {
+        expBox.style.display = "none";
+    }
+
+    document.getElementById("prev-btn").disabled = currentIndex === 0;
+    document.getElementById("next-btn").innerText = (currentIndex === questions.length - 1) ? "ውጤት እይ (Finish) ✔" : "ቀጣይ (Next) ➡";
+}
+
+function selectOption(selectedIndex) {
+    if (userAnswers[currentIndex] !== null) return;
+    userAnswers[currentIndex] = selectedIndex;
+    if (selectedIndex === questions[currentIndex].answer) {
+        score++;
+    }
+    loadQuestion();
+}
+
+function nextQuestion() {
+    if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function prevQuestion() {
+    if (currentIndex > 0) {
+        currentIndex--;
+        loadQuestion();
+    }
+}
+
+function jumpTo(val) {
+    currentIndex = parseInt(val, 10);
+    loadQuestion();
+}
+
+function showResult() {
+    document.getElementById("quiz-screen").style.display = "none";
+    document.getElementById("result-screen").style.display = "block";
+    document.getElementById("final-score").innerText = score + " / " + questions.length;
+    const percentage = ((score / questions.length) * 100).toFixed(1);
+    document.getElementById("percentage-text").innerText = "አጠቃላይ ውጤትዎ / Your Score: " + percentage + "%";
+}
+
+function restartQuiz() {
+    currentIndex = 0;
+    score = 0;
+    userAnswers.fill(null);
+    document.getElementById("result-screen").style.display = "none";
+    document.getElementById("quiz-screen").style.display = "block";
+    loadQuestion();
+}
+
+initJumpSelect();
+loadQuestion();
+</script>
+</body>
+</html>
+
