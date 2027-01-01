@@ -276,108 +276,112 @@ const questions = [
     { q: "198. 30-year-old woman develops fever, back pain, and discharge one week after clinic IUD insertion. Health risk?", options: ["A. Iatrogenic Infections", "B. Endogenous Infections", "C. Urinary tract infections", "D. STIs"], answer: 0, exp: ["<strong>✅ A (Iatrogenic Infections):</strong> Infection introduced as a direct complication of a medical/clinical procedure (IUD insertion).<span class='am'><strong>✅ ትክክለኛ መልስ (A):</strong> በሕክምና ሂደት (IUD ማስገባት) ምክንያት የሚመጣ ኢንፌክሽን Iatrogenic infection ይባላል።</span>"] },
     { q: "199. Health educator counsels a single mother whose child has recurrent diarrhea on ORS and hygiene. Health education target?", options: ["A. Group", "B. Individual", "C. Population", "D. Community"], answer: 1, exp: ["<strong>✅ B (Individual):</strong> One-on-one counseling tailored to an individual patient/caregiver.<span class='am'><strong>✅ ትክክለኛ መልስ (B):</strong> ለአንዲት እናት ብቻ የሚሰጥ ትምህርት የግል (Individual) የጤና ትምህርት ነው።</span>"] },
     { q: "200. Three friends share irrational antibiotic habits (taking for all RTIs, stopping early, using for self-limiting illnesses). Main risk?", options: ["A. Drug interactions", "B. Non adherence", "C. Resistance of antimicrobial agents", "D. Uses of antimicrobials"], answer: 2, exp: ["<strong>✅ C (Resistance of antimicrobial agents):</strong> Misuse and incomplete dosing of antibiotics directly drive antimicrobial resistance (AMR).<span class='am'><strong>✅ ትክክለኛ መልስ (C):</strong> አንቲባዮቲክን ያለ አግባብ መጠቀም እና ማቋረጥ ለመድኃኒት መላመድ (Antimicrobial resistance) ይዳርጋል።</span>"] }
+
 ];
 
-let currentIndex = 0;
+let currentIdx = 0;
 let score = 0;
 let userAnswers = new Array(questions.length).fill(null);
 
 function initJumpSelect() {
-    const sel = document.getElementById("jump-select");
-    sel.innerHTML = "";
+    const sel = document.getElementById('jump-select');
+    sel.innerHTML = '';
     questions.forEach((_, idx) => {
-        const opt = document.createElement("option");
+        const opt = document.createElement('option');
         opt.value = idx;
-        opt.innerText = "ጥያቄ " + (idx + 1);
+        opt.textContent = `ጥያቄ ${idx + 1}`;
         sel.appendChild(opt);
     });
 }
 
 function loadQuestion() {
-    const currentQ = questions[currentIndex];
-    document.getElementById("progress-badge").innerText = (currentIndex + 1) + " / " + questions.length;
-    document.getElementById("score-badge").innerText = "ውጤት: " + score;
-    document.getElementById("jump-select").value = currentIndex;
-    document.getElementById("question-text").innerText = currentQ.q;
+    if (!questions || questions.length === 0) {
+        document.getElementById('question-text').textContent = "ጥያቄዎች አልተገኙም።";
+        return;
+    }
+    const qObj = questions[currentIdx];
+    document.getElementById('question-text').textContent = qObj.q;
+    document.getElementById('progress-badge').textContent = `${currentIdx + 1} / ${questions.length}`;
+    document.getElementById('jump-select').value = currentIdx;
 
-    const optionsContainer = document.getElementById("options-container");
-    optionsContainer.innerHTML = "";
+    const optionsDiv = document.getElementById('options-container');
+    optionsDiv.innerHTML = '';
 
-    const expBox = document.getElementById("explanation-box");
-    const expContent = document.getElementById("explanation-content");
+    const expBox = document.getElementById('explanation-box');
+    const expContent = document.getElementById('explanation-content');
 
-    currentQ.options.forEach((opt, index) => {
-        const btn = document.createElement("button");
-        btn.className = "option-btn";
-        btn.innerText = opt;
-        btn.onclick = () => selectOption(index);
+    qObj.options.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = optText;
 
-        if (userAnswers[currentIndex] !== null) {
+        if (userAnswers[currentIdx] !== null) {
             btn.disabled = true;
-            if (index === currentQ.answer) {
-                btn.classList.add("correct");
-            } else if (index === userAnswers[currentIndex]) {
-                btn.classList.add("wrong");
-            }
+            if (i === qObj.answer) btn.classList.add('correct');
+            else if (i === userAnswers[currentIdx]) btn.classList.add('wrong');
+        } else {
+            btn.onclick = () => selectOption(i);
         }
-        optionsContainer.appendChild(btn);
+        optionsDiv.appendChild(btn);
     });
 
-    if (userAnswers[currentIndex] !== null) {
-        expContent.innerHTML = currentQ.exp.map(item => "<div class='exp-item'>" + item + "</div>").join("");
-        expBox.style.display = "block";
+    if (userAnswers[currentIdx] !== null) {
+        expBox.style.display = 'block';
+        expContent.innerHTML = qObj.exp.map(e => `<div class="exp-item">${e}</div>`).join('');
     } else {
-        expBox.style.display = "none";
+        expBox.style.display = 'none';
     }
 
-    document.getElementById("prev-btn").disabled = currentIndex === 0;
-    document.getElementById("next-btn").innerText = (currentIndex === questions.length - 1) ? "ውጤት እይ (Finish) ✔" : "ቀጣይ (Next) ➡";
+    document.getElementById('prev-btn').disabled = currentIdx === 0;
+    document.getElementById('next-btn').textContent = currentIdx === questions.length - 1 ? "ጨርስ (Finish) ✔" : "ቀጣይ (Next) ➡";
 }
 
-function selectOption(selectedIndex) {
-    if (userAnswers[currentIndex] !== null) return;
-    userAnswers[currentIndex] = selectedIndex;
-    if (selectedIndex === questions[currentIndex].answer) {
+function selectOption(selectedIdx) {
+    if (userAnswers[currentIdx] !== null) return;
+    userAnswers[currentIdx] = selectedIdx;
+    if (selectedIdx === questions[currentIdx].answer) {
         score++;
+        document.getElementById('score-badge').textContent = `ውጤት: ${score}`;
     }
     loadQuestion();
 }
 
 function nextQuestion() {
-    if (currentIndex < questions.length - 1) {
-        currentIndex++;
+    if (currentIdx < questions.length - 1) {
+        currentIdx++;
         loadQuestion();
     } else {
-        showResult();
+        showResults();
     }
 }
 
 function prevQuestion() {
-    if (currentIndex > 0) {
-        currentIndex--;
+    if (currentIdx > 0) {
+        currentIdx--;
         loadQuestion();
     }
 }
 
 function jumpTo(val) {
-    currentIndex = parseInt(val, 10);
+    currentIdx = parseInt(val);
     loadQuestion();
 }
 
-function showResult() {
-    document.getElementById("quiz-screen").style.display = "none";
-    document.getElementById("result-screen").style.display = "block";
-    document.getElementById("final-score").innerText = score + " / " + questions.length;
-    const percentage = ((score / questions.length) * 100).toFixed(1);
-    document.getElementById("percentage-text").innerText = "አጠቃላይ ውጤትዎ / Your Score: " + percentage + "%";
+function showResults() {
+    document.getElementById('quiz-screen').style.display = 'none';
+    document.getElementById('result-screen').style.display = 'block';
+    document.getElementById('final-score').textContent = `${score} / ${questions.length}`;
+    const pct = ((score / questions.length) * 100).toFixed(1);
+    document.getElementById('percentage-text').textContent = `ውጤትዎ በመቶኛ: ${pct}%`;
 }
 
 function restartQuiz() {
-    currentIndex = 0;
+    currentIdx = 0;
     score = 0;
-    userAnswers.fill(null);
-    document.getElementById("result-screen").style.display = "none";
-    document.getElementById("quiz-screen").style.display = "block";
+    userAnswers = new Array(questions.length).fill(null);
+    document.getElementById('score-badge').textContent = `ውጤት: 0`;
+    document.getElementById('result-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
     loadQuestion();
 }
 
@@ -387,5 +391,6 @@ loadQuestion();
 </body>
 </html>
 
+  
     
     
