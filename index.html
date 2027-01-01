@@ -279,6 +279,12 @@ const questions = [
 
 ];
 
+window.onerror = function(msg, url, line) {
+    document.getElementById('question-text').innerHTML = 
+        `<span style="color:red; font-weight:bold;">⚠️ የኮድ ስህተት ተገኝቷል (መስመር ${line}):</span><br>${msg}`;
+    return false;
+};
+
 let currentIdx = 0;
 let score = 0;
 let userAnswers = new Array(questions.length).fill(null);
@@ -391,6 +397,8 @@ loadQuestion();
 </body>
 </html>
 
-  
+
     
-    
+
+
+        
